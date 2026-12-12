@@ -200,6 +200,16 @@
   </div>
 </section>
 
+<script>
+  // repassa a origem da visita (?src=youtube, ?src=instagram...) para o checkout da Hotmart
+  (function () {
+    var src = new URLSearchParams(location.search).get('src');
+    if (!src) return;
+    document.querySelectorAll('a[href*="pay.hotmart.com"]').forEach(function (a) {
+      var u = new URL(a.href); u.searchParams.set('src', src); a.href = u.toString();
+    });
+  })();
+</script>
 <footer>Dark Channel Studio · Canal Zé dos Palitos · Compra processada com segurança pela Hotmart.</footer>
 </body>
 </html>
